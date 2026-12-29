@@ -21,6 +21,7 @@ function ItemDetail({ item }) {
                 <div className="position-relative h-100">
                   <Card.Img 
                     src={item.image_url}
+                    referrerPolicy="no-referrer"
                     alt={item.name}
                     className="w-100 rounded-start"
                     style={{ 
