@@ -1,4 +1,4 @@
-﻿# 🦸 Abuela Estela Comics
+﻿# Abuela Estela Comics: e-commerce (React 19)
 
 > E-commerce de cómics usados.
 
@@ -71,8 +71,8 @@ src/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/danielzitellilab-sudo/abuela-estela-comics.git
-cd abuela-estela-comics
+git clone https://github.com/danielzitellilab-sudo/comics-ecommerce-react.git
+cd comics-ecommerce-react
 ```
 
 ### 2. Instalar dependencias
