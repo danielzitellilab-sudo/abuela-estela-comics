@@ -5,6 +5,8 @@ export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
 
   function addItem(product, quantity = 1) {
+    if (quantity < 1 || product.stock < 1) return;
+
     setCartItems(prev => {
       const existing = prev.find(item => item.id === product.id);
       if (existing) {

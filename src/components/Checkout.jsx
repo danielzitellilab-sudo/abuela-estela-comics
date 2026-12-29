@@ -46,10 +46,20 @@ function Checkout() {
   if (orderId) {
     return (
       <div className="container py-5 text-center">
-        <h3 className="fw-bold text-success mb-3">¡Order confirmed!</h3>
+        <h3 className="fw-bold text-success mb-3">Order confirmed!</h3>
         <p className="text-muted">Your order ID is:</p>
         <h5 className="fw-bold mb-4">{orderId}</h5>
         <Link to="/"><Button variant="outline-primary">Back to store</Button></Link>
+      </div>
+    );
+  }
+
+  // Sin productos no se puede generar una orden
+  if (cartItems.length === 0) {
+    return (
+      <div className="text-center py-5">
+        <h4 className="text-muted">Cart is empty</h4>
+        <Link to="/"><Button variant="outline-primary" className="mt-3">Products</Button></Link>
       </div>
     );
   }

@@ -3,7 +3,7 @@ import { Button } from 'react-bootstrap';
 
 function Counter({ count, onChange, maxStock = 99 }) {
   const handleDecrease = () => {
-    if (count > 0) onChange(count - 1);
+    if (count > 1) onChange(count - 1);
   };
 
   const handleIncrease = () => {
@@ -16,7 +16,7 @@ function Counter({ count, onChange, maxStock = 99 }) {
         variant="outline-secondary" 
         size="sm" 
         onClick={handleDecrease}
-        disabled={count === 0}
+        disabled={count <= 1}
         className="rounded-circle"
         style={{ width: '40px', height: '40px' }}
       >

@@ -71,8 +71,8 @@ src/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/danielzitellilab-sudo/RepoReactCH.git
-cd RepoReactCH
+git clone https://github.com/danielzitellilab-sudo/abuela-estela-comics.git
+cd abuela-estela-comics
 ```
 
 ### 2. Instalar dependencias
@@ -83,7 +83,7 @@ npm install
 
 ### 3. Configurar Firebase
 
-Creá un archivo `src/firebase/config.js` con tus credenciales de Firebase:
+El repo ya incluye la configuración del proyecto de demostración. Para usar tu propio proyecto de Firebase, reemplazá los valores de `src/firebase/config.js`:
 
 ```js
 import { initializeApp } from "firebase/app";
@@ -143,6 +143,12 @@ El proyecto usa tres colecciones en Firestore:
   createdAt: timestamp
 }
 ```
+
+### Reglas de seguridad
+
+La configuración web de Firebase es pública, así que los datos se protegen con las reglas de Firestore. El archivo `firestore.rules` contiene las reglas sugeridas: productos y categorías son de solo lectura, y las órdenes se pueden crear pero no leer desde la web, porque guardan datos personales.
+
+El archivo no se aplica solo: hay que publicarlo desde la consola de Firebase (**Firestore Database → Reglas**).
 
 ---
 

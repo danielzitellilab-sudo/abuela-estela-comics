@@ -11,7 +11,6 @@ function ItemDetailContainer() {
 
   useEffect(() => {
       getProduct(id).then(data => {
-          setItem(data)
           setItem(data);
           setLoading(false);
       }).catch(err => {

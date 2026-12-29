@@ -28,7 +28,7 @@ function CartItem({ item, onAdd, onRemove, onDelete }) {
             size="sm"
             onClick={() => onAdd(item, 1)}
             disabled={item.quantity >= item.stock}
-            title={item.quantity >= item.stock ? 'Sin stock disponible' : ''}
+            title={item.quantity >= item.stock ? 'No more stock available' : ''}
           >+</Button>
         </div>
         <small className="text-muted">Stock: {item.stock}</small>
