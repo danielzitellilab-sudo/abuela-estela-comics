@@ -1,4 +1,4 @@
-import { getFirestore, collection, getDocs, query, where, doc, getDoc } from 'firebase/firestore'
+import { getFirestore, collection, getDocs, query, where, doc, getDoc, addDoc, serverTimestamp } from 'firebase/firestore'
 import { app } from './config'
 
 const db = getFirestore(app);
@@ -45,8 +45,7 @@ export const getProduct = async(id) => {
 }
 export const saveOrder = async (order) => {
   //NO BORRA LOS PRODUCTOS DE LA BASE PARA PODER REUTILIZARLOS Y HACER PRUEBAS
-  const { addDoc, collection: col, serverTimestamp } = await import('firebase/firestore');
-  const docRef = await addDoc(col(db, 'orders'), {
+  const docRef = await addDoc(collection(db, 'orders'), {
     ...order,
     createdAt: serverTimestamp(),
   });

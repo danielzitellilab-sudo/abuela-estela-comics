@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
 import CartWidget from './CartWidget';
+import logo from '../assets/abuelaestela.png';
 
 function NavBar({ categories = [] }) {
   const [expanded, setExpanded] = useState(false);
@@ -61,13 +62,9 @@ function NavBar({ categories = [] }) {
         onToggle={setExpanded}
       >
         <Container fluid>
-          <img
-            as={Link}
-            to="/"
-            src="src/assets/abuelaestela.png"
-            alt="Abuela Estela Comics"
-            className="navbar-logo navbar-brand"
-          />
+          <Navbar.Brand as={Link} to="/">
+            <img src={logo} alt="Abuela Estela Comics" className="navbar-logo" />
+          </Navbar.Brand>
           <Nav className="me-auto">
             <NavDropdown
               title="Categories"

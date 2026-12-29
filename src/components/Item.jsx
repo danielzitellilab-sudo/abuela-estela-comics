@@ -20,8 +20,8 @@ function Item({ product }) {
           <Card.Title className="fs-5 fw-bold text-truncate" title={product.name}>
             {product.name}
           </Card.Title>
-          <Card.Title className="flex-grow-1 text-muted small" title={product.category.map((cat) => cat)}>
-            Categories: {product.category.map((cat) => cat + ", ")}
+          <Card.Title className="flex-grow-1 text-muted small" title={product.category.join(', ')}>
+            Categories: {product.category.join(', ')}
           </Card.Title>
           <Card.Text className="flex-grow-1 text-muted small">
             {product.description.length > 100

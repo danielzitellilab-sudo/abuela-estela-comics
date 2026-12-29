@@ -6,7 +6,7 @@ function NavBarContainer(){
 	const [categories, setCategories] = useState([]);
 	
 	useEffect(() => {
-		getCategories().then(items => setCategories(items))
+		getCategories().then(items => setCategories(items)).catch(err => console.error('Error:', err))
 	}, []);
 	return categories ? <NavBar categories={categories} /> : <div>LOADING..</div>
 }

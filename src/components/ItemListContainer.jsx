@@ -10,10 +10,10 @@ function ItemListContainer ()
 
 	useEffect(() => {
 		if(categoryName){
-			getProductsByCategory(categoryName).then(items => setProducts(items))
+			getProductsByCategory(categoryName).then(items => setProducts(items)).catch(err => console.error('Error:', err))
 		}
 		else{
-			getProducts().then(items => setProducts(items))
+			getProducts().then(items => setProducts(items)).catch(err => console.error('Error:', err))
 		}
 	}, [categoryName]);
 	return(

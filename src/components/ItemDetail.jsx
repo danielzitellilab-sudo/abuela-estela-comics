@@ -40,8 +40,8 @@ function ItemDetail({ item }) {
                       <h1 className="display-5 fw-bold mb-2">{item.name}</h1>
                      </div>
                   </div>
-                  <Card.Title className="flex-grow-1 text-muted small" title={item.category.map((cat) => cat)}>
-                     Categories: {item.category.map((cat) => cat + ", ")}
+                  <Card.Title className="flex-grow-1 text-muted small" title={item.category.join(', ')}>
+                     Categories: {item.category.join(', ')}
                   </Card.Title>
                   <div className="mb-4">
                     <h5 className="fw-bold mb-2">Description:</h5>
@@ -65,7 +65,7 @@ function ItemDetail({ item }) {
                       <div className="h2 fw-bold text-success mb-1">
                         ${item.price}
                       </div>
-                      <small className="text-muted">por unidad</small>
+                      <small className="text-muted">per unit</small>
                     </div>
 
                     <div className="d-flex justify-content-center">
@@ -88,9 +88,10 @@ function ItemDetail({ item }) {
                       size="lg" 
                       className="px-5 py-3 fw-bold fs-5 shadow-lg"
                       onClick={handleAddToCart}
+                      disabled={item.stock < 1}
                     >
                       <i className="bi bi-cart-plus me-2"></i>
-                      Add to cart ({quantity})
+                      {item.stock < 1 ? 'Out of stock' : `Add to cart (${quantity})`}
                     </Button>
                   </div>
                 </Card.Body>
