@@ -7,6 +7,7 @@ function CartItem({ item, onAdd, onRemove, onDelete }) {
         <div className="d-flex align-items-center gap-3">
           <img
             src={item.image_url}
+            referrerPolicy="no-referrer"
             alt={item.name}
             style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6 }}
           />

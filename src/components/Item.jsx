@@ -11,6 +11,7 @@ function Item({ product }) {
         <Card.Img
           variant="top"
           src={product.image_url}
+          referrerPolicy="no-referrer"
           alt={product.name}
           className="product-image"
           style={{ height: '250px', objectFit: 'cover' }}
